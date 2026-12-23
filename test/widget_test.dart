@@ -251,7 +251,7 @@ void main() {
         'Deneme Kursu\n'
         'Can Kaya 15.400,50 15.000\n'
         'Toplam 88.650 42.000\n');
-    expect(l.length, 6);
+    expect(l.map((e) => e.toString()).toList(), hasLength(6));
     expect(l[0].ad, 'Ali Veli Yılmaz');
     expect(l[0].toplam, 12000);
     expect(l[0].odenen, 7000);
