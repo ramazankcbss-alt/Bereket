@@ -254,12 +254,6 @@ class Veri {
     });
   }
 
-  /// Hesaba işlenmiş bir SMS'i işaretler (aynı mesaj ikinci kez eklenmesin).
-  static Future<void> smsIsaretle(String iid, String hesapId, String anahtar) =>
-      kol(iid, 'hesaplar').doc(hesapId).update({
-        'smsAnahtarlar': FieldValue.arrayUnion([anahtar]),
-      });
-
   static Future<void> hareketSil(
           String iid, String hesapId, Map<String, dynamic> hareket) =>
       kol(iid, 'hesaplar').doc(hesapId).update({

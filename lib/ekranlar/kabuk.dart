@@ -5,7 +5,6 @@ import '../servis/guncelleme.dart';
 import '../servis/veri.dart';
 import '../tema.dart';
 import 'ana.dart';
-import 'banka_mesajlari.dart';
 import 'belge_arsiv.dart';
 import 'belge_okut.dart';
 import 'ev.dart';
@@ -77,7 +76,6 @@ class _KabukState extends State<Kabuk> {
             children: [
               oge('📷', 'Fiş · fatura · dekont · slip çek', () => git(context, BelgeOkut(durum: d))),
               oge('📎', 'Belgelerim (saklanan fişler)', () => git(context, BelgelerSayfasi(durum: d))),
-              oge('💬', 'Banka mesajlarını tara (SMS)', () => git(context, BankaMesajlari(durum: d))),
               oge('🧾', 'Tarla gideri / fatura', () => giderFormu(context, d)),
               oge('🚜', 'Makine işçiliği / yevmiye', () => giderFormu(context, d, iscilik: true)),
               oge('💰', 'Satış', () => satisFormu(context, d)),
