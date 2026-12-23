@@ -167,6 +167,12 @@ class ProfilSayfasi extends StatelessWidget {
                 await FirebaseAuth.instance.signOut();
               },
                     ),
+                    const SizedBox(height: 10),
+                    Buton(
+                      yazi: 'Güncellemeleri kontrol et',
+                      ikon: Icons.system_update,
+                      onTap: () => Guncelleme.kontrolEt(context, elle: true),
+                    ),
                     const SizedBox(height: 8),
                     Text(
                         Guncelleme.buSurum > 0
