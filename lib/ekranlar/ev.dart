@@ -10,7 +10,6 @@ import '../modeller.dart';
 import '../sabitler.dart';
 import '../servis/veri.dart';
 import '../tema.dart';
-import 'banka_mesajlari.dart';
 import 'belge_arsiv.dart';
 import 'belge_okut.dart';
 import 'defter.dart';
@@ -45,8 +44,7 @@ class _EvButcesiSayfasiState extends State<EvButcesiSayfasi> {
     const elle = '✍️  Elle gir';
     const fis = '📷  Fiş okut';
     const ekstre = '📄  Banka ekstresi yükle (Excel / CSV)';
-    const sms = '💬  Banka SMS\'lerinden al';
-    final s = await secimYap(context, 'Harcama nasıl girilsin?', [elle, fis, ekstre, sms]);
+    final s = await secimYap(context, 'Harcama nasıl girilsin?', [elle, fis, ekstre]);
     if (s == null || !context.mounted) return;
     switch (s) {
       case elle:
@@ -55,8 +53,6 @@ class _EvButcesiSayfasiState extends State<EvButcesiSayfasi> {
         git(context, BelgeOkut(durum: durum));
       case ekstre:
         git(context, EkstreYukle(durum: durum));
-      case sms:
-        git(context, BankaMesajlari(durum: durum));
     }
   }
 
