@@ -20,20 +20,36 @@ class Guncelleme {
   static bool _kontrolEdildi = false;
 
   /// Uygulama açılışında bir kez çağrılır.
-  static Future<void> kontrolEt(BuildContext context) async {
-    if (_kontrolEdildi || buSurum == 0) return;
+  /// [elle] true ise (Profil'deki düğme) her seferinde kontrol eder ve sonucu söyler.
+  static Future<void> kontrolEt(BuildContext context, {bool elle = false}) async {
+    void bildir(String m) {
+      if (elle && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+      }
+    }
+
+    if (!elle && (_kontrolEdildi || buSurum == 0)) return;
     _kontrolEdildi = true;
+    if (elle) bildir('Güncelleme kontrol ediliyor…');
     try {
       final r = await http.get(
         Uri.https('api.github.com', '/repos/$_depo/releases/latest'),
         headers: const {'Accept': 'application/vnd.github+json'},
       ).timeout(const Duration(seconds: 10));
-      if (r.statusCode != 200) return;
+      if (r.statusCode != 200) {
+        bildir('Sunucuya ulaşılamadı (${r.statusCode}). Biraz sonra tekrar deneyin.');
+        return;
+      }
       final j = jsonDecode(utf8.decode(r.bodyBytes));
       if (j is! Map) return;
       final etiket = (j['tag_name'] ?? '').toString(); // ör. surum-12
       final yeni = int.tryParse(etiket.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
-      if (yeni <= buSurum) return;
+      if (yeni <= buSurum) {
+        bildir(buSurum == 0
+            ? 'Geliştirme sürümünde güncelleme yapılmaz.'
+            : 'Uygulama güncel (sürüm $buSurum).');
+        return;
+      }
 
       String? url;
       final dosyalar = j['assets'];
@@ -44,7 +60,11 @@ class Guncelleme {
           }
         }
       }
-      if (url == null || !context.mounted) return;
+      if (url == null) {
+        bildir('Yeni sürüm hazırlanıyor, birkaç dakika sonra tekrar deneyin.');
+        return;
+      }
+      if (!context.mounted) return;
 
       final notlar = _notlar((j['body'] ?? '').toString());
       final evet = await showDialog<bool>(
@@ -76,6 +96,7 @@ class Guncelleme {
       }
     } catch (e) {
       debugPrint('Güncelleme kontrolü yapılamadı: $e');
+      bildir('Güncelleme kontrol edilemedi. İnternet bağlantınızı kontrol edin.');
     }
   }
 
