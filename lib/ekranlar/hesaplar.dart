@@ -8,6 +8,7 @@ import '../servis/veri.dart';
 import '../tema.dart';
 import 'form.dart';
 import 'kabuk.dart';
+import 'toplu_hesap.dart';
 
 double _n(Object? v) => v is num ? v.toDouble() : 0;
 
@@ -201,6 +202,13 @@ class _HesaplarSayfasiState extends State<HesaplarSayfasi> {
               ],
             ),
           ),
+          Buton(
+            yazi: borc ? 'Toplu borç ekle (fotoğraf / yaz)' : 'Toplu alacak ekle (fotoğraf / yaz)',
+            ikon: Icons.document_scanner,
+            renk: ButonRenk.mavi,
+            onTap: () => git(context, TopluHesapEkle(durum: durum, yon: widget.yon)),
+          ),
+          const SizedBox(height: 8),
           SecimSatiri(
             secenekler: turler,
             etiket: 'Tür',

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:bereket/toplu_coz.dart';
 import 'package:bereket/belge.dart';
 import 'package:bereket/bicim.dart';
 import 'package:bereket/ekstre.dart';
@@ -239,5 +240,28 @@ void main() {
     final w = belgeCoz('DEMIR HIRDAVAT\nSATIS\n05.11.2026\nProvizyon 778899\nTUTAR 2.100,00 TL');
     expect(w.tur, BelgeTuru.dekont);
     expect(w.toplam, 2100);
+  });
+
+  test('Toplu borç listesi çözme', () {
+    final l = topluSatirCoz('Ad Toplam Ödenen\n'
+        '1. Ali Veli Yılmaz 12.000 7.000 5.000\n'
+        'Ayşe Demir; 50000; 20000\n'
+        'Örnek Bakkal 3.250 ödendi\n'
+        'Kırtasiye 8.000 TL\n'
+        'Deneme Kursu\n'
+        'Can Kaya 15.400,50 15.000\n'
+        'Toplam 88.650 42.000\n');
+    expect(l.length, 6);
+    expect(l[0].ad, 'Ali Veli Yılmaz');
+    expect(l[0].toplam, 12000);
+    expect(l[0].odenen, 7000);
+    expect(l[1].ad, 'Ayşe Demir');
+    expect(l[1].odenen, 20000);
+    expect(l[2].ad, 'Örnek Bakkal');
+    expect(l[2].odenen, 3250);
+    expect(l[3].toplam, 8000);
+    expect(l[3].ad, 'Kırtasiye');
+    expect(l[4].toplam, 0);
+    expect(l[5].toplam, 15400.5);
   });
 }
