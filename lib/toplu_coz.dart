@@ -54,7 +54,7 @@ List<TopluSatir> topluSatirCoz(String metin) {
     ad = ad.replaceAll(RegExp(r'^[,.\s]+'), '').trim();
     final adKucuk = _kucuk(ad);
     if (ad.length < 2) continue;
-    if (adKucuk.startsWith('toplam') || adKucuk == 'ad' || adKucuk.startsWith('isim')) continue;
+    if (adKucuk.contains('toplam') || RegExp(r'^(ad|isim|kişi)(\s|$)').hasMatch(adKucuk)) continue;
 
     var toplam = sayilar.isNotEmpty ? sayilar[0] : 0.0;
     var odenen = sayilar.length > 1 ? sayilar[1] : 0.0;

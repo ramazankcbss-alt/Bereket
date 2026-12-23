@@ -221,6 +221,7 @@ class _TopluHesapEkleState extends State<TopluHesapEkle> {
                   Buton(
                     yazi: 'Fotoğraf çek',
                     ikon: Icons.photo_camera,
+                    renk: ButonRenk.yesil,
                     onTap: _okunuyor ? null : () => _fotograf(ImageSource.camera),
                   ),
                   const SizedBox(height: 8),
