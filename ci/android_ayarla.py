@@ -117,6 +117,17 @@ if "desugar_jdk_libs" not in g:
     )
     g = g.rstrip() + "\n\ndependencies {\n" + bagimlilik + "\n}\n"
 
+# Release lint'i bazı Flutter/AGP sürümlerinde firebase eklentisinde çöküyor; APK için gerekmiyor.
+if "checkReleaseBuilds" not in g:
+    lint = (
+        "    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }\n"
+        if kotlin_dsl
+        else "    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n"
+    )
+    g, n = re.subn(r"(\nandroid \{\n)", lambda x: x.group(1) + lint, g, count=1)
+    if n != 1:
+        sys.exit("android { bloğu bulunamadı (lint)")
+
 if "bereket.p12" not in g:
     if kotlin_dsl:
         imza = """    signingConfigs {
